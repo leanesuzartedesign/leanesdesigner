@@ -240,21 +240,23 @@ const FINAL = [
   {id:'g_ciente', type:'check', label:CIENTE, required:true}
 ];
 
+/* Serviços com marca:true só aparecem no link reservado: /briefing/?marca */
+const MODO_MARCA = new URLSearchParams(location.search).has('marca');
 const SERVICES = [
-  {id:'logo', label:'Logotipo', desc:'A marca principal do seu negócio', blocks:['logo']},
-  {id:'identidade', label:'Identidade visual completa', desc:'Logotipo, cores, fontes e aplicações', blocks:['logo','identidade']},
-  {id:'cartao', label:'Cartão de visita', desc:'Frente e verso, pronto para a gráfica', blocks:['marca','contato','cartao']},
-  {id:'timbrado', label:'Papel timbrado', desc:'Papel A4 com a sua identidade', blocks:['marca','contato','timbrado']},
-  {id:'envelope', label:'Envelope', desc:'Ofício, saco A4 e outros tamanhos', blocks:['marca','contato','envelope']},
-  {id:'assinatura', label:'Assinatura de e-mail', desc:'Para os seus e-mails ficarem profissionais', blocks:['marca','contato','assinatura']},
+  {id:'logo', marca:true, label:'Logotipo', desc:'A marca principal do seu negócio', blocks:['logo']},
+  {id:'identidade', marca:true, label:'Identidade visual completa', desc:'Logotipo, cores, fontes e aplicações', blocks:['logo','identidade']},
+  {id:'cartao', marca:true, label:'Cartão de visita', desc:'Frente e verso, pronto para a gráfica', blocks:['marca','contato','cartao']},
+  {id:'timbrado', marca:true, label:'Papel timbrado', desc:'Papel A4 com a sua identidade', blocks:['marca','contato','timbrado']},
+  {id:'envelope', marca:true, label:'Envelope', desc:'Ofício, saco A4 e outros tamanhos', blocks:['marca','contato','envelope']},
+  {id:'assinatura', marca:true, label:'Assinatura de e-mail', desc:'Para os seus e-mails ficarem profissionais', blocks:['marca','contato','assinatura']},
   {id:'links', label:'Página de links com atendente virtual', desc:'Link da bio que responde as dúvidas dos seus clientes', blocks:['marca','contato','links']},
   {id:'gerador', label:'Gerador de propostas e orçamentos', desc:'Proposta com a sua marca em poucos minutos', blocks:['marca','contato','gerador']},
   {id:'vendas', label:'Página de vendas', desc:'Apresenta o seu serviço e vende por você', blocks:['marca','contato','vendas']},
   {id:'posts', label:'Posts para redes sociais', desc:'Feed, carrossel, stories e capas', blocks:['marca','posts']},
+  {id:'slides', label:'Apresentação (slides)', desc:'Para reuniões, propostas e eventos', blocks:['marca','outras']},
   {id:'flyer', label:'Flyer / panfleto', desc:'Divulgação impressa ou digital', blocks:['marca','outras']},
   {id:'banner', label:'Banner / outdoor', desc:'Peças de grande formato', blocks:['marca','outras']},
   {id:'cardapio', label:'Cardápio', desc:'Impresso ou digital', blocks:['marca','outras']},
-  {id:'slides', label:'Apresentação (slides)', desc:'Para reuniões, propostas e eventos', blocks:['marca','outras']},
   {id:'outro', label:'Outra peça', desc:'Algo diferente — você me conta', blocks:['marca','outras']}
 ];
 const BLOCK_ORDER = ['logo','identidade','marca','contato','cartao','timbrado','envelope','assinatura','links','gerador','vendas','posts','outras'];
@@ -771,6 +773,7 @@ function paintServices(){
 function renderServices(){
   const host = $('#services'); host.innerHTML = '';
   SERVICES.forEach(sv => {
+    if(sv.marca && !MODO_MARCA && !S.services.includes(sv.id)) return;
     const b = h('button', {type:'button', class:'scard', 'data-s':sv.id, 'aria-pressed':'false'},
       h('span', {class:'scheck'}, '✓'), h('span', {class:'stxt'}, h('strong', {}, sv.label), h('small', {}, sv.desc)));
     b.addEventListener('click', () => {
