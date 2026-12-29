@@ -403,6 +403,7 @@ function load(){
   try{
     const raw = localStorage.getItem(KEY);
     if(raw){ const p = JSON.parse(raw); S = {services:p.services||[], V:p.V||{}, F:p.F||{}}; }
+    if(!MODO_MARCA) S.services = S.services.filter(id => { const sv = SERVICES.find(x => x.id === id); return sv && !sv.marca; });
   }catch(e){}
 }
 function save(){
@@ -773,7 +774,7 @@ function paintServices(){
 function renderServices(){
   const host = $('#services'); host.innerHTML = '';
   SERVICES.forEach(sv => {
-    if(sv.marca && !MODO_MARCA && !S.services.includes(sv.id)) return;
+    if(sv.marca && !MODO_MARCA) return;
     const b = h('button', {type:'button', class:'scard', 'data-s':sv.id, 'aria-pressed':'false'},
       h('span', {class:'scheck'}, '✓'), h('span', {class:'stxt'}, h('strong', {}, sv.label), h('small', {}, sv.desc)));
     b.addEventListener('click', () => {
