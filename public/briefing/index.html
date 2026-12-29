@@ -251,13 +251,13 @@ const SERVICES = [
   {id:'assinatura', marca:true, label:'Assinatura de e-mail', desc:'Para os seus e-mails ficarem profissionais', blocks:['marca','contato','assinatura']},
   {id:'links', label:'Página de links com atendente virtual', desc:'Link da bio que responde as dúvidas dos seus clientes', blocks:['marca','contato','links']},
   {id:'gerador', label:'Gerador de propostas e orçamentos', desc:'Proposta com a sua marca em poucos minutos', blocks:['marca','contato','gerador']},
-  {id:'vendas', label:'Página de vendas', desc:'Apresenta o seu serviço e vende por você', blocks:['marca','contato','vendas']},
+  {id:'vendas', label:'Página de vendas / site', desc:'Apresenta o seu serviço e vende por você', blocks:['marca','contato','vendas']},
   {id:'posts', label:'Posts para redes sociais', desc:'Feed, carrossel, stories e capas', blocks:['marca','posts']},
   {id:'slides', label:'Apresentação (slides)', desc:'Para reuniões, propostas e eventos', blocks:['marca','outras']},
-  {id:'flyer', label:'Flyer / panfleto', desc:'Divulgação impressa ou digital', blocks:['marca','outras']},
-  {id:'banner', label:'Banner / outdoor', desc:'Peças de grande formato', blocks:['marca','outras']},
-  {id:'cardapio', label:'Cardápio', desc:'Impresso ou digital', blocks:['marca','outras']},
-  {id:'outro', label:'Outra peça', desc:'Algo diferente — você me conta', blocks:['marca','outras']}
+  {id:'flyer', marca:true, label:'Flyer / panfleto', desc:'Divulgação impressa ou digital', blocks:['marca','outras']},
+  {id:'banner', marca:true, label:'Banner / outdoor', desc:'Peças de grande formato', blocks:['marca','outras']},
+  {id:'cardapio', marca:true, label:'Cardápio', desc:'Impresso ou digital', blocks:['marca','outras']},
+  {id:'outro', marca:true, label:'Outra peça', desc:'Algo diferente — você me conta', blocks:['marca','outras']}
 ];
 const BLOCK_ORDER = ['logo','identidade','marca','contato','cartao','timbrado','envelope','assinatura','links','gerador','vendas','posts','outras'];
 
@@ -353,7 +353,7 @@ const BLOCKS = {
     CH('ger_uso','Onde você vai usar mais?',['Celular','Computador','Os dois']),
     TA('ger_obs','Alguma observação sobre o gerador?')
   ]},
-  vendas: {title:'Página de vendas', intro:'Uma página para apresentar um serviço e levar a pessoa até o contato com você.', fields:[
+  vendas: {title:'Página de vendas / site', intro:'Uma página para apresentar um serviço e levar a pessoa até o contato com você.', fields:[
     T('vd_servico','Qual serviço a página vai vender?',{required:true,placeholder:'Ex.: Clareamento dental, Acompanhamento nutricional de 3 meses'}),
     TA('vd_publico','Para quem é esse serviço?',{placeholder:'Ex.: adultos que querem um sorriso mais claro sem sensibilidade.'}),
     TA('vd_problema','Que problema ele resolve e qual resultado a pessoa tem?',{required:true}),
