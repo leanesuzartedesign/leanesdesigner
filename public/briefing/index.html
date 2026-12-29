@@ -306,6 +306,7 @@ const SERVICES = [
   {id:'links', label:'Página de links com atendente virtual', desc:'Link da bio que responde as dúvidas dos seus clientes', blocks:['marca','contato','links']},
   {id:'gerador', label:'Gerador de propostas e orçamentos', desc:'Proposta com a sua marca em poucos minutos', blocks:['marca','contato','gerador']},
   {id:'vendas', label:'Página de vendas / site', desc:'Apresenta o seu serviço e vende por você', blocks:['marca','contato','vendas']},
+  {id:'catalogo', label:'Catálogo de serviços', desc:'Seus serviços e valores organizados, prontos para enviar', blocks:['marca','contato','catalogo']},
   {id:'posts', label:'Posts para redes sociais', desc:'Feed, carrossel, stories e capas', blocks:['marca','posts']},
   {id:'slides', label:'Apresentação (slides)', desc:'Para reuniões, propostas e eventos', blocks:['marca','outras']},
   {id:'flyer', marca:true, label:'Flyer / panfleto', desc:'Divulgação impressa ou digital', blocks:['marca','outras']},
@@ -313,7 +314,7 @@ const SERVICES = [
   {id:'cardapio', marca:true, label:'Cardápio', desc:'Impresso ou digital', blocks:['marca','outras']},
   {id:'outro', marca:true, label:'Outra peça', desc:'Algo diferente — você me conta', blocks:['marca','outras']}
 ];
-const BLOCK_ORDER = ['logo','identidade','marca','contato','cartao','timbrado','envelope','assinatura','links','gerador','vendas','posts','outras'];
+const BLOCK_ORDER = ['logo','identidade','marca','contato','cartao','timbrado','envelope','assinatura','links','gerador','vendas','catalogo','posts','outras'];
 
 const BLOCKS = {
   logo: {title:'Logotipo', intro:'Vamos criar a marca principal do seu negócio. Responda do seu jeito — não existe resposta errada.', fields:[
@@ -462,6 +463,56 @@ const BLOCKS = {
     TA('vd_faq','Perguntas frequentes',{rows:5,placeholder:'Ex.:\nDói? Não, usamos anestesia.\nQuanto tempo dura? Cerca de 1 hora.'}),
     CH('vd_botao','O botão final leva para…',['WhatsApp','Link de agendamento','Pagamento online'],{other:true}),
     TA('vd_obs','Alguma observação sobre a página?')
+  ]},
+  catalogo: {title:'Catálogo de serviços', intro:'Os seus serviços organizados, com descrição e valor, para a cliente escolher. Preencha um serviço em cada bloco. Se tiver uma tabela pronta, pode enviar também.', fields:[
+    CH('cat_formato','Como você quer o catálogo?',['Página na internet (link)','PDF para mandar no WhatsApp','Os dois'],{required:true}),
+    CH('cat_qtd','Quantos serviços vão no catálogo?',['Até 4','De 5 a 8','Mais de 8'],{required:true,help:'Mais de 8? Preencha os 8 principais e envie a sua tabela completa no final.'}),
+    T('cat_s1_nome','Serviço 1 — nome',{short:'Nome',group:'Serviço 1',placeholder:'Ex.: Limpeza de pele',required:true}),
+    T('cat_s1_desc','Serviço 1 — descrição curta',{short:'Descrição curta',group:'Serviço 1',placeholder:'Ex.: Extração, hidratação e máscara calmante'}),
+    T('cat_s1_duracao','Serviço 1 — duração',{short:'Duração',half:true,group:'Serviço 1',placeholder:'Ex.: 1h'}),
+    T('cat_s1_valor','Serviço 1 — valor',{short:'Valor',half:true,group:'Serviço 1',placeholder:'Ex.: R$ 150',required:true}),
+    FI('cat_s1_foto','Serviço 1 — foto',{short:'Foto (opcional)',max:1,btnLabel:'Escolher foto',group:'Serviço 1'}),
+    T('cat_s2_nome','Serviço 2 — nome',{short:'Nome',group:'Serviço 2',groupNote:'opcional',placeholder:'Ex.: Drenagem linfática'}),
+    T('cat_s2_desc','Serviço 2 — descrição curta',{short:'Descrição curta',group:'Serviço 2',groupNote:'opcional',placeholder:'Ex.: Massagem que reduz inchaço e retenção'}),
+    T('cat_s2_duracao','Serviço 2 — duração',{short:'Duração',half:true,group:'Serviço 2',groupNote:'opcional',placeholder:'Ex.: 50 min'}),
+    T('cat_s2_valor','Serviço 2 — valor',{short:'Valor',half:true,group:'Serviço 2',groupNote:'opcional',placeholder:'Ex.: R$ 120'}),
+    FI('cat_s2_foto','Serviço 2 — foto',{short:'Foto (opcional)',max:1,btnLabel:'Escolher foto',group:'Serviço 2',groupNote:'opcional'}),
+    T('cat_s3_nome','Serviço 3 — nome',{short:'Nome',group:'Serviço 3',groupNote:'opcional',placeholder:'Ex.: Design de sobrancelhas'}),
+    T('cat_s3_desc','Serviço 3 — descrição curta',{short:'Descrição curta',group:'Serviço 3',groupNote:'opcional',placeholder:'Ex.: Com pinça e henna'}),
+    T('cat_s3_duracao','Serviço 3 — duração',{short:'Duração',half:true,group:'Serviço 3',groupNote:'opcional',placeholder:'Ex.: 40 min'}),
+    T('cat_s3_valor','Serviço 3 — valor',{short:'Valor',half:true,group:'Serviço 3',groupNote:'opcional',placeholder:'Ex.: R$ 60'}),
+    FI('cat_s3_foto','Serviço 3 — foto',{short:'Foto (opcional)',max:1,btnLabel:'Escolher foto',group:'Serviço 3',groupNote:'opcional'}),
+    T('cat_s4_nome','Serviço 4 — nome',{short:'Nome',group:'Serviço 4',groupNote:'opcional',placeholder:'Ex.: Peeling'}),
+    T('cat_s4_desc','Serviço 4 — descrição curta',{short:'Descrição curta',group:'Serviço 4',groupNote:'opcional',placeholder:'Ex.: Renovação da pele, com avaliação antes'}),
+    T('cat_s4_duracao','Serviço 4 — duração',{short:'Duração',half:true,group:'Serviço 4',groupNote:'opcional',placeholder:'Ex.: 40 min'}),
+    T('cat_s4_valor','Serviço 4 — valor',{short:'Valor',half:true,group:'Serviço 4',groupNote:'opcional',placeholder:'Ex.: A partir de R$ 180'}),
+    FI('cat_s4_foto','Serviço 4 — foto',{short:'Foto (opcional)',max:1,btnLabel:'Escolher foto',group:'Serviço 4',groupNote:'opcional'}),
+    T('cat_s5_nome','Serviço 5 — nome',{short:'Nome',group:'Serviço 5',groupNote:'opcional',showIf:{id:'cat_qtd',in:['De 5 a 8','Mais de 8']}}),
+    T('cat_s5_desc','Serviço 5 — descrição curta',{short:'Descrição curta',group:'Serviço 5',groupNote:'opcional',showIf:{id:'cat_qtd',in:['De 5 a 8','Mais de 8']}}),
+    T('cat_s5_duracao','Serviço 5 — duração',{short:'Duração',half:true,group:'Serviço 5',groupNote:'opcional',showIf:{id:'cat_qtd',in:['De 5 a 8','Mais de 8']}}),
+    T('cat_s5_valor','Serviço 5 — valor',{short:'Valor',half:true,group:'Serviço 5',groupNote:'opcional',showIf:{id:'cat_qtd',in:['De 5 a 8','Mais de 8']}}),
+    FI('cat_s5_foto','Serviço 5 — foto',{short:'Foto (opcional)',max:1,btnLabel:'Escolher foto',group:'Serviço 5',groupNote:'opcional',showIf:{id:'cat_qtd',in:['De 5 a 8','Mais de 8']}}),
+    T('cat_s6_nome','Serviço 6 — nome',{short:'Nome',group:'Serviço 6',groupNote:'opcional',showIf:{id:'cat_qtd',in:['De 5 a 8','Mais de 8']}}),
+    T('cat_s6_desc','Serviço 6 — descrição curta',{short:'Descrição curta',group:'Serviço 6',groupNote:'opcional',showIf:{id:'cat_qtd',in:['De 5 a 8','Mais de 8']}}),
+    T('cat_s6_duracao','Serviço 6 — duração',{short:'Duração',half:true,group:'Serviço 6',groupNote:'opcional',showIf:{id:'cat_qtd',in:['De 5 a 8','Mais de 8']}}),
+    T('cat_s6_valor','Serviço 6 — valor',{short:'Valor',half:true,group:'Serviço 6',groupNote:'opcional',showIf:{id:'cat_qtd',in:['De 5 a 8','Mais de 8']}}),
+    FI('cat_s6_foto','Serviço 6 — foto',{short:'Foto (opcional)',max:1,btnLabel:'Escolher foto',group:'Serviço 6',groupNote:'opcional',showIf:{id:'cat_qtd',in:['De 5 a 8','Mais de 8']}}),
+    T('cat_s7_nome','Serviço 7 — nome',{short:'Nome',group:'Serviço 7',groupNote:'opcional',showIf:{id:'cat_qtd',in:['De 5 a 8','Mais de 8']}}),
+    T('cat_s7_desc','Serviço 7 — descrição curta',{short:'Descrição curta',group:'Serviço 7',groupNote:'opcional',showIf:{id:'cat_qtd',in:['De 5 a 8','Mais de 8']}}),
+    T('cat_s7_duracao','Serviço 7 — duração',{short:'Duração',half:true,group:'Serviço 7',groupNote:'opcional',showIf:{id:'cat_qtd',in:['De 5 a 8','Mais de 8']}}),
+    T('cat_s7_valor','Serviço 7 — valor',{short:'Valor',half:true,group:'Serviço 7',groupNote:'opcional',showIf:{id:'cat_qtd',in:['De 5 a 8','Mais de 8']}}),
+    FI('cat_s7_foto','Serviço 7 — foto',{short:'Foto (opcional)',max:1,btnLabel:'Escolher foto',group:'Serviço 7',groupNote:'opcional',showIf:{id:'cat_qtd',in:['De 5 a 8','Mais de 8']}}),
+    T('cat_s8_nome','Serviço 8 — nome',{short:'Nome',group:'Serviço 8',groupNote:'opcional',showIf:{id:'cat_qtd',in:['De 5 a 8','Mais de 8']}}),
+    T('cat_s8_desc','Serviço 8 — descrição curta',{short:'Descrição curta',group:'Serviço 8',groupNote:'opcional',showIf:{id:'cat_qtd',in:['De 5 a 8','Mais de 8']}}),
+    T('cat_s8_duracao','Serviço 8 — duração',{short:'Duração',half:true,group:'Serviço 8',groupNote:'opcional',showIf:{id:'cat_qtd',in:['De 5 a 8','Mais de 8']}}),
+    T('cat_s8_valor','Serviço 8 — valor',{short:'Valor',half:true,group:'Serviço 8',groupNote:'opcional',showIf:{id:'cat_qtd',in:['De 5 a 8','Mais de 8']}}),
+    FI('cat_s8_foto','Serviço 8 — foto',{short:'Foto (opcional)',max:1,btnLabel:'Escolher foto',group:'Serviço 8',groupNote:'opcional',showIf:{id:'cat_qtd',in:['De 5 a 8','Mais de 8']}}),
+    FI('cat_tabela','Sua tabela de serviços completa',{max:3,accept:'image/*,.pdf',btnLabel:'Escolher arquivo',showIf:{id:'cat_qtd',eq:'Mais de 8'},help:'Foto ou PDF da tabela que você já usa.'}),
+    TA('cat_categorias','Quer separar os serviços por categoria?',{rows:2,placeholder:'Ex.: Facial, Corporal, Sobrancelhas. Deixe em branco se não quiser separar.'}),
+    T('cat_pagamento','Formas de pagamento',{placeholder:'Ex.: Pix, cartão em até 3x'}),
+    FI('cat_fotos','Fotos do seu espaço ou suas',{help:'Opcional. Até 6.'}),
+    CH('cat_botao','O botão do catálogo leva para…',['WhatsApp','Link de agendamento'],{other:true}),
+    TA('cat_obs','Alguma observação sobre o catálogo?')
   ]},
   posts: {title:'Posts para redes sociais', intro:'Conte o que você precisa comunicar — eu cuido do visual.', fields:[
     MU('post_redes','Em quais redes?',['Instagram','Facebook','LinkedIn','TikTok','Pinterest','WhatsApp (status)']),
@@ -764,7 +815,7 @@ function filesCtl(s){
   const list = () => S.F[s.id] || (S.F[s.id] = []);
   const input = h('input', {type:'file', accept:s.accept, multiple:true, style:'display:none'});
   const btn = h('button', {type:'button', class:'btn'}, '📎 ' + (s.btnLabel || 'Escolher imagens'));
-  const drop = h('div', {class:'drop'}, btn, h('span', {class:'dhint'}, 'ou arraste aqui · até '+s.max+' arquivos'));
+  const drop = h('div', {class:'drop'}, btn, h('span', {class:'dhint'}, (s.max === 1 ? 'ou arraste aqui · 1 arquivo' : 'ou arraste aqui · até '+s.max+' arquivos')));
   const thumbs = h('div', {class:'thumbs'});
   function paint(){
     thumbs.innerHTML = '';
