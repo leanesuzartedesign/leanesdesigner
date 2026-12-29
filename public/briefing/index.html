@@ -150,7 +150,7 @@
   <div class="hero">
     <div class="eyebrow">Briefing de criação</div>
     <h1>Vamos começar o seu projeto?</h1>
-    <p>Aqui você me passa tudo o que preciso para criar as suas peças com a sua cara. Quanto mais detalhes, melhor o resultado. Não precisa saber nomes técnicos: se tiver dúvida, escreva do seu jeito.</p>
+    <p>Aqui você me passa tudo o que preciso para criar as suas peças e páginas com a sua cara. Quanto mais detalhes, melhor o resultado. Não precisa saber nomes técnicos: se tiver dúvida, escreva do seu jeito.</p>
     <div class="notice"><b>Atenção:</b> tudo o que você preencher aqui será usado <b>exatamente como está</b> na criação das suas peças — nomes, telefones, endereço, textos e cores. Confira com cuidado antes de enviar. Eu não me responsabilizo por erros nas informações enviadas, e qualquer correção depois conta como uma das <b>alterações previstas</b> no seu projeto.</div>
     <div class="saved" id="savednote">Suas respostas ficam salvas neste aparelho enquanto você preenche.</div>
   </div>
@@ -197,7 +197,7 @@ const CFG = {
   nome: 'Leane Suzarte',
   // Cole aqui a URL do receptor (Google Apps Script) que termina em /exec.
   // Enquanto estiver vazio, o formulário só oferece WhatsApp, e-mail e arquivo.
-  endpoint: 'https://script.google.com/macros/s/AKfycbyu395YT0h5N5HqTuwmIrhTs_tKiQ9s1lMNmSEI0tFp1ya60i3EreXWGXOm_VuVojUl_w/exec'
+  endpoint: 'https://script.google.com/macros/s/AKfycbyqniOrvJHuY_Z3m1sBzD-87vISohI9Qauy1iijT0_fAZP6fTkYBGcIWFcs24-Q5koYLA/exec'
 };
 const KEY = 'briefing_leane_v1';
 const FONT_URL = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500&family=Cormorant+Garamond:wght@500&family=Montserrat:wght@500&family=Bebas+Neue&family=Great+Vibes&family=Dancing+Script:wght@500&display=swap';
@@ -247,6 +247,9 @@ const SERVICES = [
   {id:'timbrado', label:'Papel timbrado', desc:'Papel A4 com a sua identidade', blocks:['marca','contato','timbrado']},
   {id:'envelope', label:'Envelope', desc:'Ofício, saco A4 e outros tamanhos', blocks:['marca','contato','envelope']},
   {id:'assinatura', label:'Assinatura de e-mail', desc:'Para os seus e-mails ficarem profissionais', blocks:['marca','contato','assinatura']},
+  {id:'links', label:'Página de links com atendente virtual', desc:'Link da bio que responde as dúvidas dos seus clientes', blocks:['marca','contato','links']},
+  {id:'gerador', label:'Gerador de propostas e orçamentos', desc:'Proposta com a sua marca em poucos minutos', blocks:['marca','contato','gerador']},
+  {id:'vendas', label:'Página de vendas', desc:'Apresenta o seu serviço e vende por você', blocks:['marca','contato','vendas']},
   {id:'posts', label:'Posts para redes sociais', desc:'Feed, carrossel, stories e capas', blocks:['marca','posts']},
   {id:'flyer', label:'Flyer / panfleto', desc:'Divulgação impressa ou digital', blocks:['marca','outras']},
   {id:'banner', label:'Banner / outdoor', desc:'Peças de grande formato', blocks:['marca','outras']},
@@ -254,7 +257,7 @@ const SERVICES = [
   {id:'slides', label:'Apresentação (slides)', desc:'Para reuniões, propostas e eventos', blocks:['marca','outras']},
   {id:'outro', label:'Outra peça', desc:'Algo diferente — você me conta', blocks:['marca','outras']}
 ];
-const BLOCK_ORDER = ['logo','identidade','marca','contato','cartao','timbrado','envelope','assinatura','posts','outras'];
+const BLOCK_ORDER = ['logo','identidade','marca','contato','cartao','timbrado','envelope','assinatura','links','gerador','vendas','posts','outras'];
 
 const BLOCKS = {
   logo: {title:'Logotipo', intro:'Vamos criar a marca principal do seu negócio. Responda do seu jeito — não existe resposta errada.', fields:[
@@ -280,7 +283,7 @@ const BLOCKS = {
     TA('id_concorrentes','Perfis ou empresas que você admira (ou que são concorrentes)',{placeholder:'Nomes ou links, um por linha'}),
     MU('id_aplicacoes','Onde a identidade precisa ser aplicada?',['Papelaria (cartão, timbrado, envelope)','Redes sociais','Embalagens','Fachada e sinalização','Uniformes','Site','Apresentações','Material impresso','Brindes'],{other:true})
   ]},
-  marca: {title:'A sua marca hoje', hideIfAny:['logo','identidade'], intro:'Para criar as peças com a identidade que você já tem.', fields:[
+  marca: {title:'A sua marca hoje', hideIfAny:['logo','identidade'], intro:'Logo, cores e fontes da sua marca. Vou usar em tudo o que criar para você: peças, páginas e gerador de propostas.', fields:[
     FI('ma_logo','Seu logotipo atual (arquivo)',{max:3,accept:'image/*,.pdf,.svg,.ai',keepAlpha:true,btnLabel:'Escolher arquivo',help:'PNG, SVG, PDF ou AI. Se não tiver, tudo bem — me avise na observação final.'}),
     CO('ma_cores','Cores da sua marca (até 3)',{freeLabel:'Ainda não tenho cores definidas — pode sugerir',help:'Escolha no quadradinho, digite o código ou use a paleta rápida.'}),
     FO('ma_fontes','Fonte que você usa (ou gostaria de usar)',{extra:['Não sei — pode escolher','Já tenho uma fonte definida (informo na observação final)']})
@@ -327,6 +330,41 @@ const BLOCKS = {
     MU('as_extras','O que a assinatura deve ter?',['Logotipo','Botão ou link do WhatsApp','Ícones das redes sociais','Link para o site','Aviso de confidencialidade']),
     CH('as_prog','Qual e-mail você usa?',['Gmail','Outlook','Apple Mail','Outro']),
     TA('as_obs','Alguma observação?')
+  ]},
+  links: {title:'Página de links com atendente virtual', intro:'A página do link da sua bio, com um atendente que responde as dúvidas dos seus clientes a qualquer hora.', fields:[
+    MU('lk_botoes','Quais botões a página deve ter?',['WhatsApp','Agendar consulta ou horário','Instagram','Localização (Google Maps)','Avaliações no Google','Site','Lista de serviços'],{other:true}),
+    T('lk_agenda_link','Link de agendamento',{placeholder:'Se você já usa algum. Opcional.'}),
+    TA('lk_horario','Dias e horários de atendimento',{rows:2,placeholder:'Ex.: seg a sex, 8h às 18h; sáb, 8h às 12h'}),
+    TA('lk_pagamento','Convênios e formas de pagamento',{rows:2,placeholder:'Ex.: aceito os convênios X e Y; Pix e cartão em até 6x'}),
+    FI('lk_foto','Sua foto profissional',{max:2,help:'Uma foto boa, com fundo limpo. Até 2.'}),
+    TA('lk_faq','As perguntas que seus clientes mais fazem, com as respostas',{required:true,rows:8,placeholder:'Ex.:\nP: Atende online?\nR: Sim, por chamada de vídeo.\n\nP: Quanto custa a consulta?\nR: A partir de R$ 200.',help:'Até 8 perguntas. É com elas que o atendente virtual vai responder.'}),
+    TA('lk_nao_responder','O que o atendente NÃO deve responder?',{placeholder:'Ex.: diagnóstico, preço de tratamento sem avaliação. Nesses casos ele indica falar no WhatsApp.'}),
+    TA('lk_obs','Alguma observação sobre a página?')
+  ]},
+  gerador: {title:'Gerador de propostas e orçamentos', intro:'Com estas informações, o gerador já sai pronto: você só escolhe o serviço, preenche o nome do cliente e gera o PDF.', fields:[
+    TA('ger_servicos','Serviços que entram nas propostas',{required:true,rows:8,placeholder:'Um por linha: nome — descrição curta — valor\nEx.: Limpeza — profilaxia completa — R$ 250\nClareamento — em consultório, 2 sessões — a partir de R$ 900'}),
+    TA('ger_pagamento','Formas de pagamento e parcelamento',{rows:2,placeholder:'Ex.: Pix com 5% de desconto; cartão em até 10x'}),
+    T('ger_validade','Validade da proposta',{half:true,placeholder:'Ex.: 15 dias'}),
+    T('ger_prazo','Prazo padrão do serviço',{half:true,placeholder:'Opcional'}),
+    TA('ger_obs_fixas','Observações que aparecem em toda proposta',{placeholder:'Ex.: valores sujeitos a avaliação; não inclui exames.'}),
+    FI('ger_assinatura','Sua assinatura (imagem)',{max:1,keepAlpha:true,btnLabel:'Escolher imagem',help:'Opcional. Assine num papel branco e tire uma foto.'}),
+    CH('ger_uso','Onde você vai usar mais?',['Celular','Computador','Os dois']),
+    TA('ger_obs','Alguma observação sobre o gerador?')
+  ]},
+  vendas: {title:'Página de vendas', intro:'Uma página para apresentar um serviço e levar a pessoa até o contato com você.', fields:[
+    T('vd_servico','Qual serviço a página vai vender?',{required:true,placeholder:'Ex.: Clareamento dental, Acompanhamento nutricional de 3 meses'}),
+    TA('vd_publico','Para quem é esse serviço?',{placeholder:'Ex.: adultos que querem um sorriso mais claro sem sensibilidade.'}),
+    TA('vd_problema','Que problema ele resolve e qual resultado a pessoa tem?',{required:true}),
+    TA('vd_como','Como funciona, passo a passo',{placeholder:'Ex.: 1. Avaliação  2. Plano  3. Sessões  4. Acompanhamento'}),
+    TA('vd_diferenciais','Por que escolher você?',{placeholder:'Formação, experiência, estrutura, atendimento…'}),
+    TA('vd_inclui','O que está incluído?',{rows:3}),
+    CH('vd_preco','Como mostrar o preço?',['Valor fechado','A partir de','Sob avaliação (sem valor na página)']),
+    T('vd_valor','Valor e condições',{placeholder:'Ex.: R$ 900 em até 10x. Deixe em branco se for sob avaliação.'}),
+    TA('vd_depoimentos','Depoimentos de clientes',{placeholder:'Nome (ou iniciais) e o que a pessoa disse.',help:'Só depoimentos autorizados. Confira as regras do seu conselho profissional para depoimentos e fotos.'}),
+    FI('vd_fotos','Fotos para a página',{help:'Suas fotos, do espaço ou do atendimento. Até 6.'}),
+    TA('vd_faq','Perguntas frequentes sobre esse serviço',{rows:5}),
+    CH('vd_botao','O botão final leva para…',['WhatsApp','Link de agendamento','Pagamento online'],{other:true}),
+    TA('vd_obs','Alguma observação sobre a página?')
   ]},
   posts: {title:'Posts para redes sociais', intro:'Conte o que você precisa comunicar — eu cuido do visual.', fields:[
     MU('post_redes','Em quais redes?',['Instagram','Facebook','LinkedIn','TikTok','Pinterest','WhatsApp (status)']),
