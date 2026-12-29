@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@500&family=Cormorant+Garamond:wght@500&family=Montserrat:wght@500&family=Bebas+Neue&family=Great+Vibes&family=Dancing+Script:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..400&display=swap" rel="stylesheet">
 <style>
   :root{
     --ink:#141414; --terracota:#b85c38; --terracota-dark:#96482c; --brand:#8b4817;
@@ -142,6 +143,59 @@
     #print-area{display:block !important;}
     @page{size:A4;margin:14mm;}
   }
+  .fgroup{grid-column:1/-1;margin-top:18px;padding:16px 18px 18px;background:#f7f5f2;border:1px solid var(--line);border-radius:10px;}
+  .fgroup-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 2px;}
+  .fgroup-t{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--terracota);}
+  .fgroup-o{font-size:12px;color:var(--gray-l);}
+  .fgroup .fgridwrap{gap:4px 14px;}
+  .fgroup .field{margin-top:12px;}
+  @media (max-width:620px){ .fgroup{padding:14px 14px 16px;} }
+  /* ===== acabamento editorial (dez/2026) ===== */
+  :root{ --paper:#f6f3ef; --ink:#1c1714; --gray:#76695f; --gray-l:#a59a90; --line:#e8e1d9; --box:#faf7f3; --tint:#fbf3ee; --serif:'Fraunces',Georgia,serif; }
+  body{background:var(--paper);}
+  .wrap{max-width:780px;padding:0 18px 96px;}
+  .hero{border:1px solid var(--line);border-top:none;border-radius:0 0 18px 18px;padding:40px 40px 32px;}
+  .hero h1{font-family:var(--serif);font-weight:400;font-size:38px;line-height:1.12;letter-spacing:-.015em;margin:10px 0 14px;font-variation-settings:"opsz" 96;}
+  .hero p{font-size:15px;line-height:1.6;}
+  .notice{border:none;border-left:2px solid var(--terracota);border-radius:0 10px 10px 0;background:var(--tint);padding:14px 18px;}
+  section.card{margin-top:18px;padding:34px 40px 36px;border-color:var(--line);border-radius:18px;}
+  section.card h2{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:baseline;margin:0 0 4px;
+    font-family:var(--serif);font-weight:400;font-size:25px;line-height:1.2;letter-spacing:-.01em;font-variation-settings:"opsz" 72;}
+  section.card h2 .num{font-family:var(--serif);font-style:italic;font-weight:300;font-size:18px;color:var(--terracota);letter-spacing:0;}
+  section.card h2 + .bintro, section.card h2 + p{margin-left:0;}
+  .bintro{font-size:14px;line-height:1.6;color:var(--gray);margin:6px 0 6px;max-width:600px;}
+  section.card .fgridwrap{border-top:1px solid var(--line);margin-top:20px;padding-top:6px;}
+  section.card .fgroup .fgridwrap{border-top:none;margin-top:0;padding-top:0;}
+  .field{margin-top:20px;}
+  .flabel{font-size:13.5px;font-weight:600;letter-spacing:-.005em;margin-bottom:7px;}
+  .fhelp{font-size:12.5px;line-height:1.5;margin:-3px 0 10px;}
+  input[type=text],input[type=email],input[type=tel],input[type=date],textarea{
+    background:#fcfbf9;border:1px solid #e3dbd2;border-radius:10px;padding:13px 14px;transition:border-color .15s, box-shadow .15s, background .15s;}
+  input[type=text]:hover,input[type=email]:hover,input[type=tel]:hover,textarea:hover{border-color:#d4c9bd;}
+  input:focus,textarea:focus{outline:none;border-color:var(--terracota);background:#fff;box-shadow:0 0 0 4px rgba(184,92,56,.12);}
+  ::placeholder{color:#b3a89e;}
+  .scard{border:1px solid var(--line);border-radius:14px;padding:16px;transition:border-color .15s, background .15s;}
+  .scard .scheck{border-radius:50%;border-color:#d8cfc5;}
+  .scard .stxt strong{font-weight:600;}
+  .scard.on{background:var(--tint);border-color:var(--terracota);}
+  .chip{border-color:#e3dbd2;padding:9px 15px;transition:all .15s;}
+  .drop{border:1px dashed #cfc4b8;border-radius:14px;background:var(--box);padding:18px;}
+  .fgroup{margin-top:22px;padding:20px 22px 22px;background:var(--box);border:1px solid #ece5dc;border-radius:14px;}
+  .fgroup-h{padding-bottom:10px;border-bottom:1px solid #ece5dc;margin-bottom:2px;}
+  .fgroup-t{font-family:var(--serif);font-style:italic;font-weight:400;font-size:18px;letter-spacing:0;text-transform:none;color:var(--ink);}
+  .fgroup-o{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray-l);}
+  .fgroup input[type=text],.fgroup textarea{background:#fff;}
+  .btn{border-radius:10px;}
+  .btn.primary{padding:14px 22px;letter-spacing:.01em;}
+  .checkrow{background:var(--box);border-color:var(--line);border-radius:12px;}
+  @media (max-width:620px){
+    .hero{padding:30px 20px 24px;border-radius:0 0 14px 14px;}
+    .hero h1{font-size:30px;}
+    section.card{padding:26px 20px 28px;border-radius:14px;}
+    section.card h2{font-size:22px;column-gap:10px;}
+    .fgroup{padding:16px 16px 18px;}
+  }
+  @media (prefers-reduced-motion:reduce){ section.card{animation:none;} }
 </style>
 </head>
 <body>
@@ -334,42 +388,42 @@ const BLOCKS = {
     CH('as_prog','Qual e-mail você usa?',['Gmail','Outlook','Apple Mail','Outro']),
     TA('as_obs','Alguma observação?')
   ]},
-  links: {title:'Página de links com atendente virtual', intro:'A página do link da sua bio, com um atendente que responde as dúvidas dos seus clientes a qualquer hora.', fields:[
+  links: {title:'Página de links com atendente virtual', intro:'A página do link da sua bio, com um atendente que responde as dúvidas dos seus clientes a qualquer hora. Nas dúvidas, escreva as perguntas que você mais recebe (até 5) e as respostas. Os exemplos em cinza são só sugestões: adapte para o seu negócio.', fields:[
     MU('lk_botoes','Quais botões a página deve ter?',['WhatsApp','Agendar consulta ou horário','Instagram','Localização (Google Maps)','Avaliações no Google','Site','Lista de serviços'],{other:true}),
     T('lk_agenda_link','Link de agendamento',{placeholder:'Se você já usa algum. Opcional.'}),
     TA('lk_horario','Dias e horários de atendimento',{rows:2,placeholder:'Ex.: seg a sex, 8h às 18h; sáb, 8h às 12h'}),
     TA('lk_pagamento','Convênios e formas de pagamento',{rows:2,placeholder:'Ex.: aceito os convênios X e Y; Pix e cartão em até 6x'}),
     FI('lk_foto','Sua foto profissional',{max:2,help:'Uma foto boa, com fundo limpo. Até 2.'}),
     FI('lk_fotos_servicos','Fotos dos seus atendimentos e serviços',{help:'Opcional. Fotos do espaço, de atendimentos ou de resultados (só com autorização de quem aparece). Até 6.'}),
-    T('lk_p1','Pergunta 1',{placeholder:'Ex.: Como faço para agendar?',required:true,help:'São as perguntas que o atendente virtual vai responder (até 5). As sugestões em cinza são só exemplos: adapte para o seu negócio.'}),
-    TA('lk_r1','Resposta 1',{rows:2,placeholder:'Ex.: Pelo WhatsApp ou pelo link de agendamento. Respondo em até 1 hora.',required:true}),
-    T('lk_p2','Pergunta 2',{placeholder:'Ex.: Quanto custa a consulta?'}),
-    TA('lk_r2','Resposta 2',{rows:2,placeholder:'Ex.: A consulta é R$ 200. O valor do tratamento é passado depois da avaliação.'}),
-    T('lk_p3','Pergunta 3',{placeholder:'Ex.: Onde fica? Tem estacionamento?'}),
-    TA('lk_r3','Resposta 3',{rows:2,placeholder:'Ex.: Rua X, 123, sala 4, no bairro Y. Tem estacionamento no prédio.'}),
-    T('lk_p4','Pergunta 4',{placeholder:'Ex.: Atende online?'}),
-    TA('lk_r4','Resposta 4',{rows:2,placeholder:'Ex.: Sim, por chamada de vídeo, para todo o Brasil.'}),
-    T('lk_p5','Pergunta 5',{placeholder:'Ex.: Quanto tempo dura o atendimento?'}),
-    TA('lk_r5','Resposta 5',{rows:2,placeholder:'Ex.: Cerca de 50 minutos.'}),
+    T('lk_p1','Pergunta 1',{short:'Pergunta',group:'Dúvida 1',placeholder:'Ex.: Como faço para agendar?',required:true}),
+    TA('lk_r1','Resposta 1',{short:'Resposta',group:'Dúvida 1',rows:2,placeholder:'Ex.: Pelo WhatsApp ou pelo link de agendamento. Respondo em até 1 hora.',required:true}),
+    T('lk_p2','Pergunta 2',{short:'Pergunta',group:'Dúvida 2',groupNote:'opcional',placeholder:'Ex.: Quanto custa a consulta?'}),
+    TA('lk_r2','Resposta 2',{short:'Resposta',group:'Dúvida 2',groupNote:'opcional',rows:2,placeholder:'Ex.: A consulta é R$ 200. O valor do tratamento é passado depois da avaliação.'}),
+    T('lk_p3','Pergunta 3',{short:'Pergunta',group:'Dúvida 3',groupNote:'opcional',placeholder:'Ex.: Onde fica? Tem estacionamento?'}),
+    TA('lk_r3','Resposta 3',{short:'Resposta',group:'Dúvida 3',groupNote:'opcional',rows:2,placeholder:'Ex.: Rua X, 123, sala 4, no bairro Y. Tem estacionamento no prédio.'}),
+    T('lk_p4','Pergunta 4',{short:'Pergunta',group:'Dúvida 4',groupNote:'opcional',placeholder:'Ex.: Atende online?'}),
+    TA('lk_r4','Resposta 4',{short:'Resposta',group:'Dúvida 4',groupNote:'opcional',rows:2,placeholder:'Ex.: Sim, por chamada de vídeo, para todo o Brasil.'}),
+    T('lk_p5','Pergunta 5',{short:'Pergunta',group:'Dúvida 5',groupNote:'opcional',placeholder:'Ex.: Quanto tempo dura o atendimento?'}),
+    TA('lk_r5','Resposta 5',{short:'Resposta',group:'Dúvida 5',groupNote:'opcional',rows:2,placeholder:'Ex.: Cerca de 50 minutos.'}),
     TA('lk_nao_responder','O que o atendente NÃO deve responder?',{placeholder:'Ex.: diagnóstico, preço de tratamento sem avaliação. Nesses casos ele indica falar no WhatsApp.'}),
     TA('lk_obs','Alguma observação sobre a página?')
   ]},
-  gerador: {title:'Gerador de propostas e orçamentos', intro:'Com estas informações, o gerador já sai pronto: você só escolhe o serviço, preenche o nome do cliente e gera o PDF.', fields:[
-    T('ger_s1_nome','Serviço 1 — nome',{placeholder:'Ex.: Limpeza',required:true,help:'Um serviço por bloco, com o valor do jeito que deve aparecer na proposta. Tem mais de 5? Coloque os outros na observação do gerador.'}),
-    T('ger_s1_desc','Serviço 1 — descrição curta',{placeholder:'Ex.: Profilaxia completa, com polimento'}),
-    T('ger_s1_valor','Serviço 1 — valor',{placeholder:'Ex.: R$ 250',required:true}),
-    T('ger_s2_nome','Serviço 2 — nome',{placeholder:'Ex.: Clareamento'}),
-    T('ger_s2_desc','Serviço 2 — descrição curta',{placeholder:'Ex.: Em consultório, 2 sessões'}),
-    T('ger_s2_valor','Serviço 2 — valor',{placeholder:'Ex.: A partir de R$ 900'}),
-    T('ger_s3_nome','Serviço 3 — nome',{placeholder:'Ex.: Restauração'}),
-    T('ger_s3_desc','Serviço 3 — descrição curta',{placeholder:'Ex.: Resina na cor do dente'}),
-    T('ger_s3_valor','Serviço 3 — valor',{placeholder:'Ex.: R$ 180 por dente'}),
-    T('ger_s4_nome','Serviço 4 — nome',{placeholder:'Ex.: Avaliação'}),
-    T('ger_s4_desc','Serviço 4 — descrição curta',{placeholder:'Ex.: Abatida se fechar o tratamento'}),
-    T('ger_s4_valor','Serviço 4 — valor',{placeholder:'Ex.: R$ 100'}),
-    T('ger_s5_nome','Serviço 5 — nome',{placeholder:'Ex.: Manutenção'}),
-    T('ger_s5_desc','Serviço 5 — descrição curta',{placeholder:'Ex.: Retorno a cada 6 meses'}),
-    T('ger_s5_valor','Serviço 5 — valor',{placeholder:'Ex.: R$ 150'}),
+  gerador: {title:'Gerador de propostas e orçamentos', intro:'Com estas informações, o gerador já sai pronto: você só escolhe o serviço, preenche o nome do cliente e gera o PDF. Preencha um serviço em cada bloco, com o valor do jeito que deve aparecer na proposta. Tem mais de 5? Coloque os outros na observação do gerador.', fields:[
+    T('ger_s1_nome','Serviço 1 — nome',{short:'Nome',group:'Serviço 1',placeholder:'Ex.: Limpeza',required:true}),
+    T('ger_s1_desc','Serviço 1 — descrição curta',{short:'Descrição curta',group:'Serviço 1',placeholder:'Ex.: Profilaxia completa, com polimento'}),
+    T('ger_s1_valor','Serviço 1 — valor',{short:'Valor',group:'Serviço 1',placeholder:'Ex.: R$ 250',required:true}),
+    T('ger_s2_nome','Serviço 2 — nome',{short:'Nome',group:'Serviço 2',groupNote:'opcional',placeholder:'Ex.: Clareamento'}),
+    T('ger_s2_desc','Serviço 2 — descrição curta',{short:'Descrição curta',group:'Serviço 2',groupNote:'opcional',placeholder:'Ex.: Em consultório, 2 sessões'}),
+    T('ger_s2_valor','Serviço 2 — valor',{short:'Valor',group:'Serviço 2',groupNote:'opcional',placeholder:'Ex.: A partir de R$ 900'}),
+    T('ger_s3_nome','Serviço 3 — nome',{short:'Nome',group:'Serviço 3',groupNote:'opcional',placeholder:'Ex.: Restauração'}),
+    T('ger_s3_desc','Serviço 3 — descrição curta',{short:'Descrição curta',group:'Serviço 3',groupNote:'opcional',placeholder:'Ex.: Resina na cor do dente'}),
+    T('ger_s3_valor','Serviço 3 — valor',{short:'Valor',group:'Serviço 3',groupNote:'opcional',placeholder:'Ex.: R$ 180 por dente'}),
+    T('ger_s4_nome','Serviço 4 — nome',{short:'Nome',group:'Serviço 4',groupNote:'opcional',placeholder:'Ex.: Avaliação'}),
+    T('ger_s4_desc','Serviço 4 — descrição curta',{short:'Descrição curta',group:'Serviço 4',groupNote:'opcional',placeholder:'Ex.: Abatida se fechar o tratamento'}),
+    T('ger_s4_valor','Serviço 4 — valor',{short:'Valor',group:'Serviço 4',groupNote:'opcional',placeholder:'Ex.: R$ 100'}),
+    T('ger_s5_nome','Serviço 5 — nome',{short:'Nome',group:'Serviço 5',groupNote:'opcional',placeholder:'Ex.: Manutenção'}),
+    T('ger_s5_desc','Serviço 5 — descrição curta',{short:'Descrição curta',group:'Serviço 5',groupNote:'opcional',placeholder:'Ex.: Retorno a cada 6 meses'}),
+    T('ger_s5_valor','Serviço 5 — valor',{short:'Valor',group:'Serviço 5',groupNote:'opcional',placeholder:'Ex.: R$ 150'}),
     TA('ger_pagamento','Formas de pagamento e parcelamento',{rows:2,placeholder:'Ex.: Pix com 5% de desconto; cartão em até 10x'}),
     T('ger_validade','Validade da proposta',{half:true,placeholder:'Ex.: 15 dias'}),
     T('ger_prazo','Prazo padrão do serviço',{half:true,placeholder:'Opcional'}),
@@ -378,18 +432,34 @@ const BLOCKS = {
     CH('ger_uso','Onde você vai usar mais?',['Celular','Computador','Os dois']),
     TA('ger_obs','Alguma observação sobre o gerador?')
   ]},
-  vendas: {title:'Página de vendas / site', intro:'Uma página para apresentar um serviço e levar a pessoa até o contato com você.', fields:[
-    T('vd_servico','Qual serviço a página vai vender?',{required:true,placeholder:'Ex.: Clareamento dental, Acompanhamento nutricional de 3 meses'}),
-    TA('vd_publico','Para quem é esse serviço?',{placeholder:'Ex.: adultos que querem um sorriso mais claro sem sensibilidade.'}),
-    TA('vd_problema','Que problema ele resolve e qual resultado a pessoa tem?',{required:true}),
-    TA('vd_como','Como funciona, passo a passo',{placeholder:'Ex.: 1. Avaliação  2. Plano  3. Sessões  4. Acompanhamento'}),
+  vendas: {title:'Página de vendas / site', intro:'Uma página que apresenta o que você faz e leva a pessoa até o contato com você. Pode ser um serviço só ou vários.', fields:[
+    CH('vd_qtd','Quantos serviços a página vai apresentar?',['1','2','3','4'],{required:true,help:'Para cada serviço aparece um bloco com as perguntas dele. Mais de 4? Escolha 4 e conte o resto na observação da página.'}),
+    T('vd_s1_nome','Serviço 1 — nome',{short:'Nome',group:'Serviço 1',placeholder:'Ex.: Clareamento dental',required:true}),
+    TA('vd_s1_publico','Serviço 1 — para quem é?',{short:'Para quem é?',group:'Serviço 1',rows:2,placeholder:'Ex.: Adultos que querem um sorriso mais claro, sem sensibilidade.'}),
+    TA('vd_s1_problema','Serviço 1 — que problema resolve e qual resultado a pessoa tem?',{short:'Que problema resolve e qual resultado a pessoa tem?',group:'Serviço 1',rows:4,placeholder:'Ex.: Dentes amarelados que deixam a pessoa sem graça de sorrir. Resultado: sorriso mais branco em 2 sessões.',required:true}),
+    TA('vd_s1_como','Serviço 1 — como funciona e o que está incluído',{short:'Como funciona e o que está incluído',group:'Serviço 1',rows:3,placeholder:'Ex.: 1. Avaliação  2. Duas sessões no consultório  3. Retorno'}),
+    T('vd_s1_valor','Serviço 1 — valor e condições',{short:'Valor e condições',group:'Serviço 1',placeholder:'Ex.: A partir de R$ 900 em até 10x. Deixe em branco se for sob avaliação.'}),
+    T('vd_s2_nome','Serviço 2 — nome',{short:'Nome',group:'Serviço 2',placeholder:'Ex.: Lentes de contato dental',required:true,showIf:{id:'vd_qtd',in:['2','3','4']}}),
+    TA('vd_s2_publico','Serviço 2 — para quem é?',{short:'Para quem é?',group:'Serviço 2',rows:2,showIf:{id:'vd_qtd',in:['2','3','4']}}),
+    TA('vd_s2_problema','Serviço 2 — que problema resolve e qual resultado a pessoa tem?',{short:'Que problema resolve e qual resultado a pessoa tem?',group:'Serviço 2',rows:4,required:true,showIf:{id:'vd_qtd',in:['2','3','4']}}),
+    TA('vd_s2_como','Serviço 2 — como funciona e o que está incluído',{short:'Como funciona e o que está incluído',group:'Serviço 2',rows:3,showIf:{id:'vd_qtd',in:['2','3','4']}}),
+    T('vd_s2_valor','Serviço 2 — valor e condições',{short:'Valor e condições',group:'Serviço 2',placeholder:'Deixe em branco se for sob avaliação.',showIf:{id:'vd_qtd',in:['2','3','4']}}),
+    T('vd_s3_nome','Serviço 3 — nome',{short:'Nome',group:'Serviço 3',placeholder:'Ex.: Implante',required:true,showIf:{id:'vd_qtd',in:['3','4']}}),
+    TA('vd_s3_publico','Serviço 3 — para quem é?',{short:'Para quem é?',group:'Serviço 3',rows:2,showIf:{id:'vd_qtd',in:['3','4']}}),
+    TA('vd_s3_problema','Serviço 3 — que problema resolve e qual resultado a pessoa tem?',{short:'Que problema resolve e qual resultado a pessoa tem?',group:'Serviço 3',rows:4,required:true,showIf:{id:'vd_qtd',in:['3','4']}}),
+    TA('vd_s3_como','Serviço 3 — como funciona e o que está incluído',{short:'Como funciona e o que está incluído',group:'Serviço 3',rows:3,showIf:{id:'vd_qtd',in:['3','4']}}),
+    T('vd_s3_valor','Serviço 3 — valor e condições',{short:'Valor e condições',group:'Serviço 3',placeholder:'Deixe em branco se for sob avaliação.',showIf:{id:'vd_qtd',in:['3','4']}}),
+    T('vd_s4_nome','Serviço 4 — nome',{short:'Nome',group:'Serviço 4',placeholder:'Ex.: Manutenção ortodôntica',required:true,showIf:{id:'vd_qtd',in:['4']}}),
+    TA('vd_s4_publico','Serviço 4 — para quem é?',{short:'Para quem é?',group:'Serviço 4',rows:2,showIf:{id:'vd_qtd',in:['4']}}),
+    TA('vd_s4_problema','Serviço 4 — que problema resolve e qual resultado a pessoa tem?',{short:'Que problema resolve e qual resultado a pessoa tem?',group:'Serviço 4',rows:4,required:true,showIf:{id:'vd_qtd',in:['4']}}),
+    TA('vd_s4_como','Serviço 4 — como funciona e o que está incluído',{short:'Como funciona e o que está incluído',group:'Serviço 4',rows:3,showIf:{id:'vd_qtd',in:['4']}}),
+    T('vd_s4_valor','Serviço 4 — valor e condições',{short:'Valor e condições',group:'Serviço 4',placeholder:'Deixe em branco se for sob avaliação.',showIf:{id:'vd_qtd',in:['4']}}),
+    CH('vd_preco','Como mostrar os preços na página?',['Valor fechado','A partir de','Sob avaliação (sem valor na página)']),
     TA('vd_diferenciais','Por que escolher você?',{placeholder:'Formação, experiência, estrutura, atendimento…'}),
-    TA('vd_inclui','O que está incluído?',{rows:3}),
-    CH('vd_preco','Como mostrar o preço?',['Valor fechado','A partir de','Sob avaliação (sem valor na página)']),
-    T('vd_valor','Valor e condições',{placeholder:'Ex.: R$ 900 em até 10x. Deixe em branco se for sob avaliação.'}),
+    FI('vd_fotos_voce','Suas fotos',{max:4,help:'Fotos suas, de preferência profissionais. Até 4.'}),
+    FI('vd_fotos','Fotos dos atendimentos, do espaço ou de resultados',{help:'Opcional. Só com autorização de quem aparece. Até 6.'}),
     TA('vd_depoimentos','Depoimentos de clientes',{placeholder:'Nome (ou iniciais) e o que a pessoa disse.',help:'Só depoimentos autorizados. Confira as regras do seu conselho profissional para depoimentos e fotos.'}),
-    FI('vd_fotos','Fotos para a página',{help:'Suas fotos, do espaço ou do atendimento. Até 6.'}),
-    TA('vd_faq','Perguntas frequentes sobre esse serviço',{rows:5}),
+    TA('vd_faq','Perguntas frequentes',{rows:5,placeholder:'Ex.:\nDói? Não, usamos anestesia.\nQuanto tempo dura? Cerca de 1 hora.'}),
     CH('vd_botao','O botão final leva para…',['WhatsApp','Link de agendamento','Pagamento online'],{other:true}),
     TA('vd_obs','Alguma observação sobre a página?')
   ]},
@@ -750,7 +820,7 @@ function renderField(s){
   }
   const wrap = h('div', {class:'field'+(s.half ? ' half' : ''), 'data-field':s.id});
   const useFor = ['text','textarea','date'].includes(s.type);
-  wrap.append(h('label', {class:'flabel', for:useFor ? 'fld-'+s.id : null}, s.label, s.required ? h('span', {class:'req'}, ' *') : null));
+  wrap.append(h('label', {class:'flabel', for:useFor ? 'fld-'+s.id : null}, s.short || s.label, s.required ? h('span', {class:'req'}, ' *') : null));
   if(s.help) wrap.append(h('div', {class:'fhelp'}, s.help));
   wrap.append(CONTROLS[s.type](s));
   if(s.showIf) wrap.dataset.showif = '1';
@@ -762,10 +832,12 @@ function condOk(s){
   const v = S.V[s.showIf.id];
   if(s.showIf.eq !== undefined) return v === s.showIf.eq;
   if(s.showIf.has !== undefined) return Array.isArray(v) && v.includes(s.showIf.has);
+  if(s.showIf.in !== undefined) return s.showIf.in.includes(v);
   return true;
 }
 function applyConditions(){
   document.querySelectorAll('.field[data-showif]').forEach(w => { w.hidden = !condOk(FIELD_INDEX[w.dataset.field]); });
+  document.querySelectorAll('.fgroup').forEach(g => { g.hidden = ![...g.querySelectorAll('.field')].some(w => !w.hidden); });
 }
 
 /* ============ blocos e serviços ============ */
@@ -785,7 +857,17 @@ function renderBlocks(){
       h('h2', {}, h('span', {class:'num'}, String(idx + 3).padStart(2, '0')), blockTitle(bid)),
       B.intro ? h('p', {class:'bintro'}, B.intro) : null);
     const grid = h('div', {class:'fgridwrap'});
-    B.fields.forEach(f => grid.append(renderField(f)));
+    let gBox = null, gName = null;
+    B.fields.forEach(f => {
+      if(!f.group){ gBox = gName = null; grid.append(renderField(f)); return; }
+      if(f.group !== gName){
+        gName = f.group;
+        const inner = h('div', {class:'fgridwrap'});
+        gBox = h('div', {class:'fgroup'}, h('div', {class:'fgroup-h'}, h('span', {class:'fgroup-t'}, f.group), f.groupNote ? h('span', {class:'fgroup-o'}, f.groupNote) : null), inner);
+        gBox._inner = inner; grid.append(gBox);
+      }
+      gBox._inner.append(renderField(f));
+    });
     sec.append(grid); host.append(sec);
   });
   $('#finalnum').textContent = String(vis.length + 3).padStart(2, '0');
