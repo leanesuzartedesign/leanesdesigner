@@ -285,10 +285,11 @@ const BLOCKS = {
     TA('id_concorrentes','Perfis ou empresas que você admira (ou que são concorrentes)',{placeholder:'Nomes ou links, um por linha'}),
     MU('id_aplicacoes','Onde a identidade precisa ser aplicada?',['Papelaria (cartão, timbrado, envelope)','Redes sociais','Embalagens','Fachada e sinalização','Uniformes','Site','Apresentações','Material impresso','Brindes'],{other:true})
   ]},
-  marca: {title:'A sua marca hoje', hideIfAny:['logo','identidade'], intro:'Logo, cores e fontes da sua marca. Vou usar em tudo o que criar para você: peças, páginas e gerador de propostas.', fields:[
-    FI('ma_logo','Seu logotipo atual (arquivo)',{max:3,accept:'image/*,.pdf,.svg,.ai',keepAlpha:true,btnLabel:'Escolher arquivo',help:'PNG, SVG, PDF ou AI. Se não tiver, tudo bem — me avise na observação final.'}),
-    CO('ma_cores','Cores da sua marca (até 3)',{freeLabel:'Ainda não tenho cores definidas — pode sugerir',help:'Escolha no quadradinho, digite o código ou use a paleta rápida.'}),
-    FO('ma_fontes','Fonte que você usa (ou gostaria de usar)',{extra:['Não sei — pode escolher','Já tenho uma fonte definida (informo na observação final)']})
+  marca: {title:'A sua marca hoje', hideIfAny:['logo','identidade'], intro:'Vou usar a sua marca em tudo o que criar para você: peças, páginas e gerador de propostas.', fields:[
+    FI('ma_logo','Seu logotipo atual (arquivo)',{max:3,accept:'image/*,.pdf,.svg,.ai',keepAlpha:true,btnLabel:'Escolher arquivo',help:'PNG, SVG, PDF ou AI. Com ele eu já identifico as cores e o estilo da sua marca. Se não tiver logotipo, tudo bem — me avise na observação final.'}),
+    CH('ma_cores_como','Cores da marca',['Pode usar as cores do meu logotipo','Quero informar as cores','Ainda não tenho cores definidas — pode sugerir']),
+    CO('ma_cores','Quais são as cores? (até 3)',{showIf:{id:'ma_cores_como',eq:'Quero informar as cores'},help:'Escolha no quadradinho, digite o código ou use a paleta rápida.'}),
+    T('ma_fonte_nome','Sabe o nome da fonte da sua marca?',{placeholder:'Ex.: Montserrat, Playfair Display',help:'Opcional. Se não souber, tudo bem: eu identifico pelo seu logotipo.'})
   ]},
   contato: {title:'Dados que vão nas peças', intro:'Confira com atenção: o que você escrever aqui é exatamente o que será impresso.', fields:[
     T('c_nome','Nome na peça',{required:true,half:true,placeholder:'Como deve aparecer'}),
@@ -339,6 +340,7 @@ const BLOCKS = {
     TA('lk_horario','Dias e horários de atendimento',{rows:2,placeholder:'Ex.: seg a sex, 8h às 18h; sáb, 8h às 12h'}),
     TA('lk_pagamento','Convênios e formas de pagamento',{rows:2,placeholder:'Ex.: aceito os convênios X e Y; Pix e cartão em até 6x'}),
     FI('lk_foto','Sua foto profissional',{max:2,help:'Uma foto boa, com fundo limpo. Até 2.'}),
+    FI('lk_fotos_servicos','Fotos dos seus atendimentos e serviços',{help:'Opcional. Fotos do espaço, de atendimentos ou de resultados (só com autorização de quem aparece). Até 6.'}),
     TA('lk_faq','As perguntas que seus clientes mais fazem, com as respostas',{required:true,rows:8,placeholder:'Ex.:\nP: Atende online?\nR: Sim, por chamada de vídeo.\n\nP: Quanto custa a consulta?\nR: A partir de R$ 200.',help:'Até 8 perguntas. É com elas que o atendente virtual vai responder.'}),
     TA('lk_nao_responder','O que o atendente NÃO deve responder?',{placeholder:'Ex.: diagnóstico, preço de tratamento sem avaliação. Nesses casos ele indica falar no WhatsApp.'}),
     TA('lk_obs','Alguma observação sobre a página?')
